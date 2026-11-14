@@ -1,0 +1,77 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Servidor: 127.0.0.1
+-- Tiempo de generación: 14-11-2026 a las 02:34:04
+-- Versión del servidor: 10.4.32-MariaDB
+-- Versión de PHP: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Base de datos: `deadpool_db`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `personajes`
+--
+
+CREATE TABLE `personajes` (
+  `id` int(11) NOT NULL,
+  `personaje` varchar(100) NOT NULL,
+  `actor` varchar(100) NOT NULL,
+  `categoria` varchar(50) NOT NULL,
+  `descripcion` text NOT NULL,
+  `imagen` varchar(255) NOT NULL,
+  `destacado` tinyint(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `personajes`
+--
+
+INSERT INTO `personajes` (`id`, `personaje`, `actor`, `categoria`, `descripcion`, `imagen`, `destacado`) VALUES
+(1, 'Deadpool / Wade Wilson', 'Ryan Reynolds', 'Protagonista', 'El mercenario bocazas regresa para salvar su universo con su caracteristico humor negro y habilidades de curacion rapida.', 'https://hips.hearstapps.com/hmg-prod/images/ryan-reynolds-20639933-1-402.jpg', 1),
+(2, 'Wolverine / Logan', 'Hugh Jackman', 'Protagonista', 'Una version rota y melancolica de Logan que debe unirse a Deadpool para evitar una catastrofe multiversal.', 'https://hips.hearstapps.com/hmg-prod/images/hugh-jackman-attends-the-uk-premiere-of-the-wolverine-at-news-photo-1608736750.?crop=0.603xw:0.879xh;0.272xw,0.0356xh&resize=1200:*', 1),
+(3, 'Cassandra Nova', 'Emma Corrin', 'Villano', 'La poderosa y peligrosa hermana gemela de Charles Xavier, gobernante del Vacio con inmensos poderes telepaticos.', 'https://es.web.img2.acsta.net/c_310_420/pictures/19/07/23/16/08/4693097.jpg', 0),
+(4, 'Mr. Paradox', 'Matthew Macfadyen', 'Villano', 'Un agente burocratico de la TVA con intenciones ocultas que intenta erradicar la linea temporal de Wade.', 'https://assets.dev-filo.dift.io/img/2023/03/28/matthewmacfadyend-orgueils-et-prejuges-a-succession-parcours-d-un-acteur-cameleon9948.jpg', 0),
+(5, 'Peter Wisdom', 'Rob Delaney', 'Aliado', 'El humano comun sin superpoderes pero querido por todos, miembro leal del equipo de Wade en la concesionaria.', 'https://cdn.speakerscorner.co.uk/files/media/public/image/rob-delaney-xsq.jpg', 0),
+(6, 'Dogpool / Mary Puppins', 'Peggy', 'Aliado', 'La variante canina mas carismatica y fea del multiverso que se roba el corazon de Wade instantaneamente.', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtmR60rVRjhID-R-AfJgjYgWwu4JmjL-9xHPAx5Ms3H4nrOn9hIisDiyGh&s=10', 0),
+(7, 'Blade / Eric Brooks', 'Wesley Snipes', 'Resistencia', 'El legendario cazador de vampiros que lucha en El Vacio junto a la resistencia contra las fuerzas de Nova.', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5h9qjtPv0C_QQx2pjyZjjv9nsqINTRd-NrwjdJEXINg&s=10', 0),
+(8, 'Gambit / Remy LeBeau', 'Channing Tatum', 'Resistencia', 'Mutante cajun con la habilidad de cargar objetos con energia cinetica explosiva dentro de El Vacio.', 'https://hips.hearstapps.com/es.h-cdn.co/fotoes/images/peliculas/g-i-joe-la-venganza/quien-es-channing-tatum/6355503-2-esl-ES/Quien-es-Channing-Tatum.jpg?crop=0.6666666666666666xw:1xh;center,top&resize=1200:*', 0);
+
+--
+-- Índices para tablas volcadas
+--
+
+--
+-- Indices de la tabla `personajes`
+--
+ALTER TABLE `personajes`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- AUTO_INCREMENT de las tablas volcadas
+--
+
+--
+-- AUTO_INCREMENT de la tabla `personajes`
+--
+ALTER TABLE `personajes`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
