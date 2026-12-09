@@ -520,3 +520,24 @@ button[type="submit"]:hover, .btn-volver:hover {
 .resumen-contacto { background: #12261a; border: 1px solid #2ecc71; border-radius: 10px; padding: 20px; margin-bottom: 20px; color: #e8fff0; }
 .resumen-contacto h2 { margin-top: 0; color: #6ef2a5; }
 .resumen-contacto p { margin: 8px 0; }
+
+.filtros-bar { display: flex; flex-wrap: wrap; gap: 10px; background: #161616; border: 1px solid #2c2c2c; padding: 16px; border-radius: 10px; margin-bottom: 24px; align-items: center; }
+.filtros-bar input[type="text"], .filtros-bar select { padding: 10px 12px; border-radius: 6px; border: 1px solid #444; background: #0f0f0f; color: #fff; min-width: 210px; flex: 1; }
+
+.productos-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.prod-card { background: #161616; border: 1px solid #2c2c2c; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s; }
+.prod-card:hover { transform: translateY(-3px); border-color: #e50914; }
+.prod-card img { width: 100%; height: 190px; object-fit: cover; background: #0d0d0d; }
+.prod-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+.prod-cat { font-size: 0.78rem; color: #f5c518; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.prod-body h3 { margin: 6px 0 8px; color: #fff; font-size: 1.1rem; }
+.prod-desc { color: #bbb; font-size: 0.9rem; line-height: 1.4; flex: 1; margin-bottom: 14px; }
+.prod-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.prod-precio { font-size: 1.25rem; font-weight: 800; color: #f5c518; }
+.prod-stock { font-size: 0.85rem; color: #aaa; }
+.prod-form { display: flex; gap: 8px; }
+.prod-form input[type="number"] { width: 68px; padding: 8px; border-radius: 6px; border: 1px solid #444; background: #0f0f0f; color: #fff; text-align: center; }
+
+.pedido-card { background: #161616; border: 1px solid #2c2c2c; border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+.pedido-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #2a2a2a; padding-bottom: 10px; margin-bottom: 12px; }
+.estado-pill { padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; background: #262626; color: #f5c518; border: 1px solid #444; }
