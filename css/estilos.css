@@ -454,7 +454,6 @@ button[type="submit"]:hover, .btn-volver:hover {
     color: #f8d7da;
 }
 
-/* === Estilos Examen Final - Tienda Deadpool & Wolverine === */
 .site-header { background: #0d0d0d; border-bottom: 3px solid #e50914; padding: 14px 20px; }
 .nav-wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .brand { color: #fff; font-weight: 800; font-size: 1.2rem; text-decoration: none; letter-spacing: 1px; }
@@ -486,3 +485,38 @@ button[type="submit"]:hover, .btn-volver:hover {
 .btn-primario:hover { background: #c40812; }
 .btn-secundario { background: #f5c518; color: #111; }
 .btn-gris { background: #333; color: #fff; }
+
+.admin-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; }
+.admin-header h1 { margin: 0; color: #f5c518; }
+.admin-subnav { display: flex; flex-wrap: wrap; gap: 8px; }
+.admin-subnav a { background: #1c1c1c; color: #eee; text-decoration: none; padding: 8px 14px; border-radius: 6px; border: 1px solid #333; font-weight: 600; font-size: 0.9rem; }
+.admin-subnav a:hover, .admin-subnav a.activo { background: #e50914; border-color: #e50914; color: #fff; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 26px; }
+.stat-card { background: #161616; border: 1px solid #2c2c2c; border-left: 4px solid #e50914; border-radius: 10px; padding: 18px; }
+.stat-card h3 { margin: 0 0 6px; color: #bbb; font-size: 0.95rem; font-weight: 600; }
+.stat-card .stat-num { font-size: 2rem; font-weight: 800; color: #f5c518; margin: 0; }
+
+.tabla-wrap { overflow-x: auto; background: #161616; border: 1px solid #2c2c2c; border-radius: 10px; }
+.tabla-admin { width: 100%; border-collapse: collapse; color: #f1f1f1; font-size: 0.93rem; }
+.tabla-admin th, .tabla-admin td { padding: 12px 14px; text-align: left; border-bottom: 1px solid #262626; }
+.tabla-admin th { background: #0f0f0f; color: #f5c518; font-weight: 700; }
+.tabla-admin tr:hover { background: #1d1d1d; }
+
+.badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+.badge-admin { background: #f5c518; color: #111; }
+.badge-user { background: #2c2c2c; color: #ddd; }
+.badge-ok { background: #123b22; color: #6ef2a5; border: 1px solid #2ecc71; }
+.badge-ban { background: #421216; color: #ff8a92; border: 1px solid #e50914; }
+
+.acciones-inline { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.acciones-inline form { margin: 0; }
+.btn-sm { padding: 6px 10px; font-size: 0.82rem; border-radius: 5px; border: none; cursor: pointer; font-weight: 700; }
+.btn-exito { background: #1e8449; color: #fff; }
+.btn-exito:hover { background: #196f3d; }
+.btn-peligro { background: #c0392b; color: #fff; }
+.btn-peligro:hover { background: #a93226; }
+
+.resumen-contacto { background: #12261a; border: 1px solid #2ecc71; border-radius: 10px; padding: 20px; margin-bottom: 20px; color: #e8fff0; }
+.resumen-contacto h2 { margin-top: 0; color: #6ef2a5; }
+.resumen-contacto p { margin: 8px 0; }

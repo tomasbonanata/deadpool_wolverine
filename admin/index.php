@@ -1,71 +1,55 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-require_once '../includes/db.php';
+require_once '../includes/auth.php';
+requerir_admin();
 
-$sql = "SELECT * FROM personajes ORDER BY id ASC";
-$resultado = mysqli_query($conexion, $sql);
+// Estadísticas generales desde MySQL
+$totalUsuarios = (int)mysqli_fetch_assoc(mysqli_query($conexion, "SELECT COUNT(*) AS c FROM usuarios"))['c'];
+$totalBaneados = (int)mysqli_fetch_assoc(mysqli_query($conexion, "SELECT COUNT(*) AS c FROM usuarios WHERE baneado = 1"))['c'];
+$totalProductos = (int)mysqli_fetch_assoc(mysqli_query($conexion, "SELECT COUNT(*) AS c FROM productos WHERE activo = 1"))['c'];
+$totalPedidos = (int)mysqli_fetch_assoc(mysqli_query($conexion, "SELECT COUNT(*) AS c FROM pedidos"))['c'];
 
-$rutaBase = '../';
+$tituloPagina = 'Panel de Administración - Deadpool & Wolverine Store';
 require_once '../includes/header.php';
 ?>
 
-<h2>Panel de Administración - Reparto</h2>
-<p>Gestioná los personajes almacenados en la base de datos MySQL:</p>
-
-<?php if (isset($_SESSION['flash'])): ?>
-    <div class="alerta-flash alerta-<?php echo htmlspecialchars($_SESSION['flash_tipo'] ?? 'success', ENT_QUOTES, 'UTF-8'); ?>">
-        <?php echo htmlspecialchars($_SESSION['flash'], ENT_QUOTES, 'UTF-8'); ?>
-    </div>
-    <?php unset($_SESSION['flash'], $_SESSION['flash_tipo']); ?>
-<?php endif; ?>
-
-<p style="margin: 20px 0;">
-    <a href="crear.php" class="btn-volver">+ Agregar Nuevo Personaje</a>
-</p>
-
-<div class="tabla-responsive">
-    <table class="tabla-admin">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Imagen</th>
-                <th>Personaje</th>
-                <th>Actor</th>
-                <th>Categoría</th>
-                <th>Protagonista</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php while ($fila = mysqli_fetch_assoc($resultado)): ?>
-                <tr>
-                    <td><?php echo (int)$fila['id']; ?></td>
-                    <td>
-                        <img src="<?php echo htmlspecialchars($fila['imagen'], ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($fila['personaje'], ENT_QUOTES, 'UTF-8'); ?>" class="img-tabla">
-                    </td>
-                    <td><strong><?php echo htmlspecialchars($fila['personaje'], ENT_QUOTES, 'UTF-8'); ?></strong></td>
-                    <td><?php echo htmlspecialchars($fila['actor'], ENT_QUOTES, 'UTF-8'); ?></td>
-                    <td><?php echo htmlspecialchars($fila['categoria'], ENT_QUOTES, 'UTF-8'); ?></td>
-                    <td><?php echo ($fila['destacado'] ? 'Sí' : 'No'); ?></td>
-                    <td>
-                        <div class="acciones-admin">
-                            <a href="editar.php?id=<?php echo (int)$fila['id']; ?>" class="btn-editar">Editar</a>
-                            <form action="eliminar.php" method="POST" style="margin: 0;" onsubmit="return confirm('¿Seguro que querés eliminar este personaje?');">
-                                <input type="hidden" name="id" value="<?php echo (int)$fila['id']; ?>">
-                                <button type="submit" class="btn-eliminar">Eliminar</button>
-                            </form>
-                        </div>
-                    </td>
-                </tr>
-            <?php endwhile; ?>
-        </tbody>
-    </table>
+<div class="admin-header">
+    <h1>Panel de Administración</h1>
+    <nav class="admin-subnav">
+        <a href="index.php" class="activo">Resumen</a>
+        <a href="usuarios.php">Usuarios</a>
+        <a href="productos.php">Productos</a>
+        <a href="pedidos.php">Pedidos</a>
+    </nav>
 </div>
 
-<?php
-mysqli_free_result($resultado);
-mysqli_close($conexion);
-require_once '../includes/footer.php';
-?>
+<section class="stats-grid">
+    <article class="stat-card">
+        <h3>Usuarios Registrados</h3>
+        <p class="stat-num"><?= $totalUsuarios ?></p>
+        <small style="color: #aaa;">Baneados: <?= $totalBaneados ?></small>
+    </article>
+
+    <article class="stat-card">
+        <h3>Productos Activos</h3>
+        <p class="stat-num"><?= $totalProductos ?></p>
+        <small style="color: #aaa;">Catálogo de la tienda</small>
+    </article>
+
+    <article class="stat-card">
+        <h3>Pedidos Totales</h3>
+        <p class="stat-num"><?= $totalPedidos ?></p>
+        <small style="color: #aaa;">Órdenes registradas</small>
+    </article>
+</section>
+
+<section class="card-form" style="max-width: 100%; margin-top: 0;">
+    <h2>Accesos Rápidos</h2>
+    <p style="color: #ccc;">Desde acá administrás las cuentas del sistema, el catálogo de productos y el estado de los pedidos de los clientes.</p>
+    <div class="acciones-inline" style="margin-top: 14px;">
+        <a href="usuarios.php" class="btn btn-primario">Gestionar Usuarios</a>
+        <a href="productos.php" class="btn btn-secundario">Gestionar Productos</a>
+        <a href="pedidos.php" class="btn btn-gris">Gestionar Pedidos</a>
+    </div>
+</section>
+
+<?php require_once '../includes/footer.php'; ?>
