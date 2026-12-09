@@ -453,3 +453,36 @@ button[type="submit"]:hover, .btn-volver:hover {
     border: 2px solid #ff3b3b;
     color: #f8d7da;
 }
+
+/* === Estilos Examen Final - Tienda Deadpool & Wolverine === */
+.site-header { background: #0d0d0d; border-bottom: 3px solid #e50914; padding: 14px 20px; }
+.nav-wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { color: #fff; font-weight: 800; font-size: 1.2rem; text-decoration: none; letter-spacing: 1px; }
+.brand span { color: #f5c518; }
+.main-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.main-nav a { color: #eee; text-decoration: none; padding: 7px 12px; border-radius: 6px; font-size: 0.95rem; background: #1c1c1c; transition: background 0.2s; }
+.main-nav a:hover { background: #e50914; color: #fff; }
+.main-nav a.nav-admin { background: #f5c518; color: #111; font-weight: 700; }
+.main-nav a.nav-registro { background: #e50914; color: #fff; font-weight: 700; }
+.main-nav a.nav-salir { background: #333; color: #ff8a8a; }
+
+.contenedor-principal { max-width: 1180px; margin: 28px auto; padding: 0 20px; min-height: 70vh; }
+.site-footer { text-align: center; padding: 20px; background: #0d0d0d; color: #aaa; border-top: 2px solid #222; margin-top: 40px; }
+
+.alerta { padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; font-weight: 600; }
+.alerta-ok { background: #123b22; border: 1px solid #2ecc71; color: #d4f8e1; }
+.alerta-error { background: #421216; border: 1px solid #e50914; color: #ffd6d9; }
+
+.card-form { max-width: 520px; margin: 24px auto; background: #161616; border: 1px solid #2c2c2c; border-radius: 12px; padding: 26px; color: #f1f1f1; }
+.card-form h1, .card-form h2 { margin-top: 0; color: #f5c518; }
+.campo { margin-bottom: 16px; }
+.campo label { display: block; margin-bottom: 6px; font-weight: 600; color: #ddd; }
+.campo input[type="text"], .campo input[type="email"], .campo input[type="password"], .campo input[type="number"], .campo select, .campo textarea {
+    width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid #444; background: #0f0f0f; color: #fff; box-sizing: border-box;
+}
+.campo-check { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.btn { display: inline-block; padding: 10px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: 700; text-decoration: none; font-size: 0.95rem; }
+.btn-primario { background: #e50914; color: #fff; }
+.btn-primario:hover { background: #c40812; }
+.btn-secundario { background: #f5c518; color: #111; }
+.btn-gris { background: #333; color: #fff; }

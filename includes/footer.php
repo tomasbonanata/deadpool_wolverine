@@ -1,7 +1,6 @@
 </main>
-
-    <footer>
-        <p>Desarrollado por Tomás Bonanata — Programación Web II — Da Vinci <?php echo date('Y'); ?></p>
-    </footer>
+<footer class="site-footer">
+    <p>&copy; <?= date('Y') ?> Deadpool &amp; Wolverine Store &mdash; Programación Web II | Tomás Bonanata</p>
+</footer>
 </body>
 </html>
