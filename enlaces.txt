@@ -1,0 +1,16 @@
+Alumno: Tomás Bonanata
+Materia: Programación Web II - Segundo Parcial (Opción B - CRUD MySQL)
+Docente: Romero Facundo Iván 
+Comisión: ACN2BV
+
+Sitio Web Online (InfinityFree):
+http://deadpool-wolverine-tomas.infinityfreeapp.com/
+
+Sección Dinámica (Reparto con filtros y cookies):
+http://deadpool-wolverine-tomas.infinityfreeapp.com/reparto.php
+
+Panel de Administración (CRUD):
+http://deadpool-wolverine-tomas.infinityfreeapp.com/admin/index.php
+
+Repositorio GitHub (con historial de commits):
+https://github.com/tomasbonanata/deadpool_wolverine
