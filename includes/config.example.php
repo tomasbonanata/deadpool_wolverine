@@ -13,4 +13,5 @@ return [
         'pass' => 'TU_MYSQL_PASSWORD_INFINITYFREE',
         'db'   => 'TU_MYSQL_DB_INFINITYFREE',
     ],
+    'imgbb_key' => 'TU_API_KEY_IMGBB',
 ];

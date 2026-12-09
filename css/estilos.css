@@ -541,3 +541,62 @@ button[type="submit"]:hover, .btn-volver:hover {
 .pedido-card { background: #161616; border: 1px solid #2c2c2c; border-radius: 10px; padding: 18px; margin-bottom: 16px; }
 .pedido-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #2a2a2a; padding-bottom: 10px; margin-bottom: 12px; }
 .estado-pill { padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; background: #262626; color: #f5c518; border: 1px solid #444; }
+
+.hero-tienda {
+    background: linear-gradient(135deg, #1b0709 0%, #111111 55%, #241d07 100%);
+    border: 1px solid #333;
+    border-left: 5px solid #e50914;
+    border-radius: 14px;
+    padding: 36px 28px;
+    margin-bottom: 30px;
+}
+.hero-tienda h1 { margin: 0 0 10px; font-size: 2rem; color: #fff; }
+.hero-tienda h1 span { color: #f5c518; }
+.hero-tienda p { color: #ccc; max-width: 680px; line-height: 1.5; margin: 0 0 20px; }
+
+.beneficios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 32px;
+}
+.beneficio-item {
+    background: #161616;
+    border: 1px solid #2c2c2c;
+    border-radius: 10px;
+    padding: 16px;
+}
+.beneficio-item h3 { margin: 0 0 6px; color: #f5c518; font-size: 1rem; }
+.beneficio-item p { margin: 0; color: #bbb; font-size: 0.9rem; }
+
+.paginacion {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+}
+.paginacion a, .paginacion span {
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    background: #1c1c1c;
+    color: #eee;
+    border: 1px solid #333;
+}
+.paginacion a:hover { background: #e50914; border-color: #e50914; color: #fff; }
+.paginacion span.actual { background: #f5c518; border-color: #f5c518; color: #111; }
+.paginacion span.deshabilitado { opacity: 0.4; cursor: not-allowed; }
+
+/* Ajuste para que las fotos de productos entren completas sin recortarse */
+.prod-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: contain;
+    background: #ffffff;
+    padding: 10px;
+    box-sizing: border-box;
+    border-radius: 8px;
+}

@@ -2,6 +2,8 @@
 require_once '../includes/auth.php';
 requerir_admin();
 
+$imgbbKey = $config['imgbb_key'] ?? '';
+
 $erroresProd = [];
 $erroresCat = [];
 
@@ -61,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if ($imagen === '' || !filter_var($imagen, FILTER_VALIDATE_URL)) {
-            $erroresProd[] = 'Ingresá una URL de imagen válida (por ejemplo https://...).';
+            $erroresProd[] = 'Subí una imagen o ingresá una URL válida (https://...).';
         }
 
         if (!$erroresProd) {
@@ -256,9 +258,22 @@ require_once '../includes/header.php';
             </div>
         </div>
 
+        <!-- Bloque de subida asíncrona por API (ImgBB + Fetch API) -->
+        <div class="campo" style="background: #101010; border: 1px dashed #444; border-radius: 8px; padding: 14px;">
+            <label for="archivo_imagen">Subir foto desde tu PC (vía API ImgBB con Fetch)</label>
+            <div class="acciones-inline" style="margin-top: 8px;">
+                <input type="file" id="archivo_imagen" accept="image/png,image/jpeg,image/webp,image/gif" style="color: #ccc;">
+                <button type="button" id="btn-subir-img" class="btn-sm btn-secundario">Subir a ImgBB</button>
+            </div>
+            <p id="estado-subida" style="margin: 8px 0 0; font-size: 0.88rem; color: #aaa;"></p>
+            <div id="preview-wrap" style="margin-top: 10px; <?= $imagen !== '' ? '' : 'display:none;' ?>">
+                <img id="preview-img" src="<?= e($imagen) ?>" alt="Vista previa" style="max-height: 130px; border-radius: 8px; border: 1px solid #333;">
+            </div>
+        </div>
+
         <div class="campo">
-            <label for="imagen">URL de la Imagen</label>
-            <input type="text" id="imagen" name="imagen" value="<?= e($imagen) ?>" placeholder="https://..." required>
+            <label for="imagen">URL pública de la Imagen (se completa sola al subir o podés pegarla)</label>
+            <input type="text" id="imagen" name="imagen" value="<?= e($imagen) ?>" placeholder="https://i.ibb.co/..." required>
         </div>
 
         <div class="campo">
@@ -267,7 +282,7 @@ require_once '../includes/header.php';
         </div>
 
         <div class="acciones-inline">
-            <button type="submit" class="btn btn-primario">
+            <button type="submit" id="btn-guardar-prod" class="btn btn-primario">
                 <?= $editId > 0 ? 'Guardar Cambios' : 'Crear Producto' ?>
             </button>
             <?php if ($editId > 0): ?>
@@ -395,5 +410,86 @@ require_once '../includes/header.php';
         </table>
     </div>
 </section>
+
+<script>
+const IMGBB_API_KEY = <?= json_encode($imgbbKey) ?>;
+const inputArchivo = document.querySelector('#archivo_imagen');
+const btnSubir = document.querySelector('#btn-subir-img');
+const btnGuardar = document.querySelector('#btn-guardar-prod');
+const inputUrl = document.querySelector('#imagen');
+const estadoSubida = document.querySelector('#estado-subida');
+const previewWrap = document.querySelector('#preview-wrap');
+const previewImg = document.querySelector('#preview-img');
+
+btnSubir.addEventListener('click', async () => {
+    const archivo = inputArchivo.files[0];
+
+    if (!IMGBB_API_KEY || IMGBB_API_KEY.includes('PEGAR_ACA')) {
+        estadoSubida.style.color = '#ff8a92';
+        estadoSubida.textContent = 'Configurá tu API Key de ImgBB en includes/config.php para subir imágenes.';
+        return;
+    }
+
+    if (!archivo) {
+        estadoSubida.style.color = '#ff8a92';
+        estadoSubida.textContent = 'Primero seleccioná una imagen de tu computadora.';
+        return;
+    }
+
+    if (archivo.size > 5 * 1024 * 1024) {
+        estadoSubida.style.color = '#ff8a92';
+        estadoSubida.textContent = 'La imagen supera los 5 MB permitidos.';
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('image', archivo);
+
+    btnSubir.disabled = true;
+    btnGuardar.disabled = true;
+    estadoSubida.style.color = '#f5c518';
+    estadoSubida.textContent = 'Subiendo imagen a ImgBB...';
+
+    try {
+        const respuesta = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(IMGBB_API_KEY)}`, {
+            method: 'POST',
+            body: formData
+        });
+
+        if (!respuesta.ok) {
+            throw new Error(`Error HTTP ${respuesta.status}`);
+        }
+
+        const datos = await respuesta.json();
+        if (!datos.success || !datos.data) {
+            throw new Error('ImgBB no devolvió una URL válida.');
+        }
+
+        const urlPublica = datos.data.display_url || datos.data.url;
+        inputUrl.value = urlPublica;
+        previewImg.src = urlPublica;
+        previewWrap.style.display = 'block';
+
+        estadoSubida.style.color = '#6ef2a5';
+        estadoSubida.textContent = '¡Imagen subida con éxito! Ahora tocá Guardar para registrarla en MySQL.';
+    } catch (error) {
+        console.error('Error al subir imagen:', error);
+        estadoSubida.style.color = '#ff8a92';
+        estadoSubida.textContent = 'No se pudo subir la imagen. Revisá tu API Key o tu conexión e intentá de nuevo.';
+    } finally {
+        btnSubir.disabled = false;
+        btnGuardar.disabled = false;
+    }
+});
+
+// Si pegás una URL manual, también actualiza la vista previa
+inputUrl.addEventListener('change', () => {
+    const url = inputUrl.value.trim();
+    if (url.startsWith('http://') || url.startsWith('https://')) {
+        previewImg.src = url;
+        previewWrap.style.display = 'block';
+    }
+});
+</script>
 
 <?php require_once '../includes/footer.php'; ?>

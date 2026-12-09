@@ -21,42 +21,78 @@ if (isset($_GET['cat'])) {
     $categoriaId = 0;
 }
 
-// Construcción segura con Prepared Statements (sin concatenar inputs)
-$sql = "SELECT p.id, p.nombre, p.descripcion, p.precio, p.stock, p.imagen, c.nombre AS categoria_nombre
-        FROM productos p
-        INNER JOIN categorias c ON p.categoria_id = c.id
-        WHERE p.activo = 1 AND c.activo = 1";
-$tipos = "";
-$params = [];
+// Cláusula WHERE segura compartida entre COUNT y SELECT
+$where = "WHERE p.activo = 1 AND c.activo = 1";
+$tiposWhere = "";
+$paramsWhere = [];
 
 if ($busqueda !== '') {
-    $sql .= " AND p.nombre LIKE ?";
-    $tipos .= "s";
-    $params[] = "%{$busqueda}%";
+    $where .= " AND p.nombre LIKE ?";
+    $tiposWhere .= "s";
+    $paramsWhere[] = "%{$busqueda}%";
 }
 
 if ($categoriaId > 0) {
-    $sql .= " AND p.categoria_id = ?";
-    $tipos .= "i";
-    $params[] = $categoriaId;
+    $where .= " AND p.categoria_id = ?";
+    $tiposWhere .= "i";
+    $paramsWhere[] = $categoriaId;
 }
 
-$sql .= " ORDER BY p.id DESC";
+// 1) Contar total de productos filtrados para calcular páginas
+$sqlCount = "SELECT COUNT(*) AS total
+             FROM productos p
+             INNER JOIN categorias c ON p.categoria_id = c.id
+             $where";
+$stmtCount = mysqli_prepare($conexion, $sqlCount);
+if ($tiposWhere !== "") {
+    mysqli_stmt_bind_param($stmtCount, $tiposWhere, ...$paramsWhere);
+}
+mysqli_stmt_execute($stmtCount);
+$totalRegistros = (int)mysqli_fetch_assoc(mysqli_stmt_get_result($stmtCount))['total'];
+mysqli_stmt_close($stmtCount);
+
+// Configuración de paginación (LIMIT / OFFSET)
+$porPagina = 6;
+$totalPaginas = max(1, (int)ceil($totalRegistros / $porPagina));
+$paginaActual = max(1, min($totalPaginas, (int)($_GET['pagina'] ?? 1)));
+$offset = ($paginaActual - 1) * $porPagina;
+
+// 2) Traer los productos de la página actual
+$sql = "SELECT p.id, p.nombre, p.descripcion, p.precio, p.stock, p.imagen, c.nombre AS categoria_nombre
+        FROM productos p
+        INNER JOIN categorias c ON p.categoria_id = c.id
+        $where
+        ORDER BY p.id DESC
+        LIMIT ? OFFSET ?";
+
+$tiposData = $tiposWhere . "ii";
+$paramsData = array_merge($paramsWhere, [$porPagina, $offset]);
 
 $stmt = mysqli_prepare($conexion, $sql);
-if ($tipos !== "") {
-    mysqli_stmt_bind_param($stmt, $tipos, ...$params);
-}
+mysqli_stmt_bind_param($stmt, $tiposData, ...$paramsData);
 mysqli_stmt_execute($stmt);
 $productos = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
 mysqli_stmt_close($stmt);
+
+function url_pagina(int $numPagina, string $busqueda, int $categoriaId): string {
+    $query = ['pagina' => $numPagina];
+    if ($busqueda !== '') {
+        $query['q'] = $busqueda;
+    }
+    if ($categoriaId > 0) {
+        $query['cat'] = $categoriaId;
+    }
+    return 'tienda.php?' . http_build_query($query);
+}
 
 $tituloPagina = 'Tienda Oficial - Deadpool & Wolverine Store';
 require_once 'includes/header.php';
 ?>
 
 <h1 style="color: #f5c518; margin-bottom: 6px;">Tienda Oficial de Merchandising</h1>
-<p style="color: #bbb; margin-top: 0;">Explorá figuras, indumentaria, cómics y accesorios exclusivos.</p>
+<p style="color: #bbb; margin-top: 0;">
+    Mostrando <?= count($productos) ?> de <?= $totalRegistros ?> productos disponibles (Página <?= $paginaActual ?> de <?= $totalPaginas ?>).
+</p>
 
 <form method="GET" action="tienda.php" class="filtros-bar">
     <input type="text" name="q" value="<?= e($busqueda) ?>" placeholder="Buscar producto por nombre...">
@@ -114,6 +150,30 @@ require_once 'includes/header.php';
             </article>
         <?php endforeach; ?>
     </section>
+
+    <?php if ($totalPaginas > 1): ?>
+        <nav class="paginacion" aria-label="Paginación de productos">
+            <?php if ($paginaActual > 1): ?>
+                <a href="<?= e(url_pagina($paginaActual - 1, $busqueda, $categoriaId)) ?>">&laquo; Anterior</a>
+            <?php else: ?>
+                <span class="deshabilitado">&laquo; Anterior</span>
+            <?php endif; ?>
+
+            <?php for ($i = 1; $i <= $totalPaginas; $i++): ?>
+                <?php if ($i === $paginaActual): ?>
+                    <span class="actual"><?= $i ?></span>
+                <?php else: ?>
+                    <a href="<?= e(url_pagina($i, $busqueda, $categoriaId)) ?>"><?= $i ?></a>
+                <?php endif; ?>
+            <?php endfor; ?>
+
+            <?php if ($paginaActual < $totalPaginas): ?>
+                <a href="<?= e(url_pagina($paginaActual + 1, $busqueda, $categoriaId)) ?>">Siguiente &raquo;</a>
+            <?php else: ?>
+                <span class="deshabilitado">Siguiente &raquo;</span>
+            <?php endif; ?>
+        </nav>
+    <?php endif; ?>
 <?php endif; ?>
 
 <?php require_once 'includes/footer.php'; ?>
