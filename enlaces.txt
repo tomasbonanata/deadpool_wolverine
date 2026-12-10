@@ -1,16 +1,27 @@
+EXAMEN FINAL - PROGRAMACIÓN WEB II ESCUELA DA VINCI
 Alumno: Tomás Bonanata
-Materia: Programación Web II - Segundo Parcial (Opción B - CRUD MySQL)
-Docente: Romero Facundo Iván 
-Comisión: ACN2BV
+Proyecto: Deadpool & Wolverine Store (Modalidad B - Tienda de Merchandising)
 
-Sitio Web Online (InfinityFree):
-http://deadpool-wolverine-tomas.infinityfreeapp.com/
+   ENLACES 
+Sitio Online (InfinityFree): https://deadpool-wolverine-tomas.infinityfreeapp.com
+Repositorio GitHub: https://github.com/tomasbonanata/deadpool_wolverine
 
-Sección Dinámica (Reparto con filtros y cookies):
-http://deadpool-wolverine-tomas.infinityfreeapp.com/reparto.php
+   CREDENCIALES DE PRUEBA
+Administrador:
+- Usuario: admin_tomas (o admin@deadpool.com)
+- Contraseña: Admin123!
 
-Panel de Administración (CRUD):
-http://deadpool-wolverine-tomas.infinityfreeapp.com/admin/index.php
+Usuario Estándar 1:
+- Usuario: wade_wilson (o wade@deadpool.com)
+- Contraseña: User123!
 
-Repositorio GitHub (con historial de commits):
-https://github.com/tomasbonanata/deadpool_wolverine
+Usuario Estándar 2:
+- Usuario: logan_howlett (o logan@deadpool.com)
+- Contraseña: User123!
+
+   MEJORAS Y EXTRAS IMPLEMENTADOS
+- Seguridad: sesiones con regeneración de ID, revalidación en vivo de baneo lógico, control estricto de /admin, password_hash()/password_verify() y consultas preparadas (Prepared Statements).
+- Transacciones MySQLi (mysqli_begin_transaction / commit / rollback + FOR UPDATE) al confirmar compras y descontar stock.
+- Paginación con LIMIT y OFFSET conservando filtros activos y cookie de última categoría.
+- Validaciones en servidor con Expresiones Regulares (preg_match) en registro, perfil y contacto.
+- Bonus API externa: subida asíncrona de imágenes de productos vía fetch() y FormData a ImgBB con vista previa en vivo.
